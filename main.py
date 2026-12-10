@@ -17,6 +17,10 @@ OUTPUT_PATH = "/output/entry.txt"
 def main() -> None:
     import os
 
+    # Length guard: mirrors the bounty gate — the sealed scorer requires 1-200 chars.
+    if not 1 <= len(LINE) <= 200:
+        raise ValueError(f"LINE must be 1-200 characters, got {len(LINE)}")
+
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
     with open(OUTPUT_PATH, "w", encoding="utf-8", newline="") as f:
         f.write(LINE)
